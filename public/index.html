@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SDQ 4-17 Scoring Tool</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel intro">
+        <p class="eyebrow">Parent-completed SDQ for ages 4-17</p>
+        <h1>Strengths & Difficulties Questionnaire</h1>
+        <p>
+          Complete the 25 items, answer the impact question, then score the result
+          with parent 4-band SDQ categories.
+        </p>
+      </section>
+
+      <form id="sdq-form" class="panel form-panel">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">Questionnaire</p>
+            <h2>For each item, choose one answer</h2>
+          </div>
+          <p id="progress" class="progress">0 of 25 answered</p>
+        </div>
+
+        <div id="questions" class="questions" aria-live="polite"></div>
+
+        <section class="impact-card" aria-labelledby="impact-heading">
+          <div>
+            <p class="eyebrow">Impact</p>
+            <h2 id="impact-heading">Simple impact question</h2>
+          </div>
+
+          <fieldset class="impact-overall">
+            <legend>
+              Overall, do you think your child has difficulties in emotions,
+              concentration, behaviour or being able to get on with other people?
+            </legend>
+            <div id="overall-difficulty-options" class="radio-grid"></div>
+          </fieldset>
+
+          <div id="impact-followups" class="impact-followups" hidden>
+            <p>
+              If you answered yes, mark how much the difficulties upset your child
+              or interfere with daily life.
+            </p>
+            <div id="impact-questions" class="impact-questions"></div>
+          </div>
+        </section>
+
+        <div id="form-error" class="form-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="submit">Score SDQ</button>
+          <button type="button" id="reset-button" class="secondary">Clear answers</button>
+        </div>
+      </form>
+
+      <section id="results" class="panel results" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>Scores and interpretation</h2>
+          </div>
+          <button type="button" id="print-button" class="secondary">Print</button>
+        </div>
+
+        <div class="summary-grid">
+          <article class="score-card strong">
+            <span>Total difficulties</span>
+            <strong id="total-score">-</strong>
+            <em id="total-band">-</em>
+          </article>
+          <article class="score-card">
+            <span>Internalising</span>
+            <strong id="internalising-score">-</strong>
+            <em>Emotional + peer</em>
+          </article>
+          <article class="score-card">
+            <span>Externalising</span>
+            <strong id="externalising-score">-</strong>
+            <em>Conduct + hyperactivity</em>
+          </article>
+          <article class="score-card">
+            <span>Impact</span>
+            <strong id="impact-score">-</strong>
+            <em id="impact-band">-</em>
+          </article>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="score-chart" width="980" height="420" aria-label="SDQ score bar chart"></canvas>
+        </div>
+
+        <div class="score-table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Scale</th>
+                <th>Score</th>
+                <th>Band</th>
+              </tr>
+            </thead>
+            <tbody id="score-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="explanation-box">
+          <h3>Explanation</h3>
+          <div id="explanation"></div>
+          <ul id="warnings" class="warnings"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

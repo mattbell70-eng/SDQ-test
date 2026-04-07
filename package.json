@@ -1,0 +1,16 @@
+{
+  "name": "sdq-4-17-node",
+  "version": "1.0.0",
+  "description": "A small Node.js SDQ 4-17 questionnaire, scoring, graph and explanation app.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "sdq",
+    "questionnaire",
+    "node"
+  ],
+  "license": "UNLICENSED"
+}
